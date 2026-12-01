@@ -3,6 +3,8 @@
 function skolKlar(pct) {
   try { if (window.skolappar && skolappar.event) skolappar.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {}
 }
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
 
 const KINDS = ['kanin', 'bjorn', 'igelkott', 'groda', 'katt'];
 const COUNT_WANTS = [2, 1, 3, 2, 5];
@@ -27,6 +29,7 @@ function makeGuest(kind, want, x, idx) {
 }
 
 function startRound(m) {
+  skolStart();
   mode = m; scene = 'play'; stars = 0; starAnim = {}; starFly = null;
   roundT = 0; parts = []; benchN = 0; drag = null; showHelp = false; hintT = 0;
   pan = { st: 'raw', t: 0, emptyT: 0, halves: 0 };
