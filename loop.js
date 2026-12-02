@@ -105,15 +105,16 @@ function drawServing() {
 
 function drawBench() {
   const x = BENCH.x, y = BENCH.y;
-  ctx.fillStyle = 'rgba(74,63,57,.16)'; rr(x - 62, y - 18, 128, 46, 14); ctx.fill();
-  ctx.fillStyle = C.wood; rr(x - 64, y - 26, 128, 46, 14); ctx.fill();
-  ctx.strokeStyle = C.woodDark; ctx.lineWidth = 4; rr(x - 64, y - 26, 128, 46, 14); ctx.stroke();
-  ctx.fillStyle = C.woodLight; rr(x - 56, y - 20, 112, 26, 9); ctx.fill();
-  ctx.strokeStyle = 'rgba(168,114,47,.45)'; ctx.lineWidth = 3;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath(); ctx.moveTo(x - 44 + i * 26, y - 22); ctx.lineTo(x - 44 + i * 26, y + 12); ctx.stroke();
-  }
-  ctx.fillStyle = C.brown2; ctx.beginPath(); ctx.arc(x + 54, y + 2, 5, 0, 6.3); ctx.fill();
+  // a cutting board: a flat board with a handle and a hole to hang it by
+  ctx.fillStyle = 'rgba(74,63,57,.16)'; rr(x - 62, y - 14, 140, 40, 12); ctx.fill();
+  ctx.fillStyle = C.wood; rr(x - 64, y - 20, 108, 40, 12); ctx.fill(); rr(x + 34, y - 11, 36, 22, 11); ctx.fill();
+  ctx.strokeStyle = C.woodDark; ctx.lineWidth = 4;
+  rr(x - 64, y - 20, 108, 40, 12); ctx.stroke(); rr(x + 34, y - 11, 36, 22, 11); ctx.stroke();
+  ctx.fillStyle = C.wood; ctx.fillRect(x + 30, y - 9, 18, 18);
+  ctx.fillStyle = C.woodLight; rr(x - 56, y - 13, 92, 20, 8); ctx.fill();
+  ctx.strokeStyle = 'rgba(168,114,47,.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x - 50, y - 4); ctx.lineTo(x + 28, y - 4); ctx.moveTo(x - 44, y + 3); ctx.lineTo(x + 20, y + 3); ctx.stroke();
+  ctx.fillStyle = C.brown2; ctx.beginPath(); ctx.arc(x + 58, y, 5, 0, 6.3); ctx.fill();
   for (let i = 0; i < benchN; i++) {
     drawPancake(x + (i % 2 ? 4 : -4), y - 20 - i * 10, 40, 1);
   }
